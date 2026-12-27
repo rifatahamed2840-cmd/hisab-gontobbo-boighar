@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>হিসাব - গন্তব্য বই</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeSlide 0.18s ease-out; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Main Mobile-First App Container -->
+  <div class="w-full max-w-md mx-auto min-h-screen bg-[#F8FAFC] dark:bg-slate-950 flex flex-col shadow-lg relative pb-20">
+
+    <!-- Top Orange Header -->
+    <header class="bg-[#F97316] text-white px-4 py-3.5 sticky top-0 z-30 shadow-md rounded-b-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="window.switchTab('home')" class="flex items-center gap-3 text-left">
+          <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shadow-sm shrink-0">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 8.5C4 7.395 4.895 6.5 6 6.5H12.5C14.157 6.5 15.5 7.843 15.5 9.5V24.5C15.5 23.395 14.605 22.5 13.5 22.5H6C4.895 22.5 4 21.605 4 20.5V8.5Z" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M27 8.5C27 7.395 26.105 6.5 25 6.5H18.5C16.843 6.5 15.5 7.843 15.5 9.5V24.5C15.5 23.395 16.395 22.5 17.5 22.5H25C26.105 22.5 27 21.605 27 20.5V8.5Z" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="18" y="13" width="11" height="14" rx="2" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+              <rect x="20" y="15" width="7" height="3" rx="0.8" fill="#F97316"/>
+              <circle cx="21" cy="20.5" r="0.9" fill="#F97316"/>
+              <circle cx="23.5" cy="20.5" r="0.9" fill="#F97316"/>
+              <circle cx="26" cy="20.5" r="0.9" fill="#F97316"/>
+              <circle cx="21" cy="23.5" r="0.9" fill="#F97316"/>
+              <circle cx="23.5" cy="23.5" r="0.9" fill="#F97316"/>
+              <circle cx="26" cy="23.5" r="0.9" fill="#EA580C"/>
+              <text x="7.4" y="17.5" fill="#F97316" font-size="10" font-weight="bold">৳</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold leading-tight">হিসাব</h1>
+            <p class="text-xs text-orange-100 font-medium -mt-0.5">গন্তব্য বই</p>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.openReportModal()" class="text-[11px] font-bold bg-white text-[#F97316] px-2.5 py-1.5 rounded-xl shadow-sm hover:bg-orange-50 transition active:scale-95">
+            📊 সামারি
+          </button>
+          <button type="button" onclick="window.openSettingsModal()" title="সেটিংস" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition active:scale-95">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 dark:bg-slate-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"></div>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-4 pt-4 pb-6 space-y-4">
+
+      <!-- ==================== TAB 1: হোম ==================== -->
+      <section id="tab-home" class="tab-panel active space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">ড্যাশবোর্ড সামারি</h2>
+          <span id="headerDateBadge" class="text-[11px] font-semibold bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 px-2.5 py-1 rounded-full border border-brand-200 dark:border-brand-500/30"></span>
+        </div>
+
+        <!-- Two Prominent Parcel Counter Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="window.jumpToSalesFilter('ডেলিভারি হয়েছে')" class="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-3.5 rounded-2xl text-left shadow-sm transition active:scale-[0.98]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">ডেলিভারি হয়েছে</span>
+              <span class="text-base">📦</span>
+            </div>
+            <p id="homeDeliveredCount" class="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">০ টি</p>
+            <p class="text-[10px] text-emerald-600/80 dark:text-emerald-400/80 mt-0.5">পার্সেল সম্পন্ন</p>
+          </button>
+
+          <button type="button" onclick="window.jumpToSalesFilter('ক্যান্সেল')" class="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 p-3.5 rounded-2xl text-left shadow-sm transition active:scale-[0.98]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-red-700 dark:text-red-400">ক্যান্সেল হয়েছে</span>
+              <span class="text-base">✖️</span>
+            </div>
+            <p id="homeCancelledCount" class="text-2xl font-bold text-red-700 dark:text-red-300 mt-1">০ টি</p>
+            <p class="text-[10px] text-red-600/80 dark:text-red-400/80 mt-0.5">পার্সেল বাতিল</p>
+          </button>
+        </div>
+
+        <!-- 4 Financial Summary Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">মোট আসল বিক্রি</p>
+            <p class="text-[10px] text-brand-600 dark:text-brand-400 mb-1">(ডেলিভারি বাদে)</p>
+            <p id="homeTotalNetSale" class="text-lg font-bold text-brand-600 dark:text-brand-400">৳ ০</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">মোট ক্রয়</p>
+            <p class="text-[10px] text-slate-400 mb-1">(সাপ্লায়ার বিল)</p>
+            <p id="homeTotalPurchase" class="text-lg font-bold text-slate-800 dark:text-slate-100">৳ ০</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">মোট খরচ</p>
+            <p class="text-[10px] text-slate-400 mb-1">(যাতায়াত, কুরিয়ার, রোল)</p>
+            <p id="homeTotalExpense" class="text-lg font-bold text-amber-600 dark:text-amber-400">৳ ০</p>
+          </div>
+          <div class="bg-brand-50 dark:bg-brand-500/10 p-3.5 rounded-2xl shadow-sm border border-brand-200 dark:border-brand-500/30">
+            <p class="text-xs text-brand-700 dark:text-brand-400 font-semibold">নিট লাভ</p>
+            <p class="text-[10px] text-brand-600 dark:text-brand-400/80 mb-1">(বিক্রি - ক্রয় - খরচ)</p>
+            <p id="homeNetProfit" class="text-lg font-bold text-brand-600 dark:text-brand-400">৳ ০</p>
+          </div>
+        </div>
+
+        <!-- Top 5 Districts Horizontal Bar Chart -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+              জেলাভিত্তিক আসল বিক্রি (Top 5)
+            </h3>
+          </div>
+          <div id="homeTopDistricts" class="space-y-3"></div>
+          <button type="button" onclick="window.openReportModal('districts')" class="w-full mt-4 py-2.5 text-sm font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10 hover:bg-brand-100 dark:hover:bg-brand-500/20 rounded-xl transition flex items-center justify-center gap-1 active:scale-[0.98]">
+            সব জেলা (৬৪টি) দেখুন →
+          </button>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+          <h3 class="text-sm font-bold mb-2">সাম্প্রতিক লেনদেন</h3>
+          <div id="homeRecentList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: বিক্রয় ==================== -->
+      <section id="tab-sales" class="tab-panel space-y-4">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">মোট আসল বিক্রি</p>
+            <p id="salesTotalNet" class="text-sm font-bold text-brand-600 dark:text-brand-400 mt-0.5">৳ ০</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">মোট কাস্টমার</p>
+            <p id="salesTotalCustomers" class="text-sm font-bold mt-0.5">০ জন</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">ডেলিভারি চার্জ</p>
+            <p id="salesTotalDelivery" class="text-sm font-bold mt-0.5">৳ ০</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="window.openSaleModal()" class="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-3 px-4 rounded-2xl shadow-sm transition flex items-center justify-center gap-2 text-sm active:scale-[0.98]">
+          <span>+</span> নতুন কাস্টমার / বিক্রয় যোগ করুন
+        </button>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+          <input id="salesSearchInput" type="text" oninput="window.onSalesSearch()" placeholder="নাম, ফোন, বই বা জেলা খুঁজুন..." class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500" />
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" onclick="window.setSalesFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F97316] text-white shadow-sm transition shrink-0">সব</button>
+          <button type="button" onclick="window.setSalesFilter('পেন্ডিং')" id="filter-pending" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition shrink-0">পেন্ডিং</button>
+          <button type="button" onclick="window.setSalesFilter('ডেলিভারি হয়েছে')" id="filter-delivered" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition shrink-0">ডেলিভারি হয়েছে</button>
+          <button type="button" onclick="window.setSalesFilter('ক্যান্সেল')" id="filter-cancelled" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition shrink-0">ক্যান্সেল</button>
+        </div>
+
+        <!-- Customer List -->
+        <div id="salesListContainer" class="space-y-2.5"></div>
+
+        <!-- Pagination -->
+        <div id="salesPagination" class="flex items-center justify-center gap-1.5 pt-1 flex-wrap"></div>
+      </section>
+
+      <!-- ==================== TAB 3: ক্রয় ==================== -->
+      <section id="tab-purchases" class="tab-panel space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400">মোট ক্রয়</p>
+            <p id="purchTotalBill" class="text-lg font-bold mt-0.5">৳ ০</p>
+          </div>
+          <div class="bg-brand-50 dark:bg-brand-500/10 p-3.5 rounded-2xl border border-brand-200 dark:border-brand-500/30 shadow-sm">
+            <p class="text-xs text-brand-700 dark:text-brand-400 font-medium">মোট বাকি / বকেয়া</p>
+            <p id="purchTotalDue" class="text-lg font-bold text-red-600 dark:text-red-400 mt-0.5">৳ ০</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Suppliers Header -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-600 dark:text-slate-400">সাপ্লায়ার নির্বাচন করুন:</p>
+            <button type="button" onclick="window.openSupplierModal()" class="text-xs font-bold text-white bg-[#F97316] hover:bg-[#EA580C] px-3 py-1.5 rounded-full shadow-sm transition active:scale-95">
+              + নতুন সাপ্লায়ার যোগ করুন
+            </button>
+          </div>
+          <div id="supplierPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Selected Supplier Detail Card -->
+        <div id="supplierCard" class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+          <div class="bg-brand-50 dark:bg-slate-800/80 px-4 py-3 border-b border-brand-100 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 id="selSupName" class="text-sm font-bold truncate"></h3>
+              <p id="selSupMeta" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="window.editSelectedSupplier()" title="এডিট" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:text-brand-600 text-xs">✏️</button>
+              <button type="button" onclick="window.deleteSelectedSupplier()" title="মুছুন" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-red-200 dark:border-red-500/30 text-red-500 flex items-center justify-center hover:bg-red-50 text-xs">🗑️</button>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-5">
+            <!-- 1. Variants -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">১. বইয়ের তালিকা ও ভ্যারিয়েন্ট (নতুন ক্রয়)</h4>
+              <div id="draftItemsList" class="space-y-2"></div>
+              <div class="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                <input id="varBookName" type="text" placeholder="বইয়ের নাম (যেমন: রেটিনা কোশ্চেন ব্যাংক)" class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="varQty" type="number" min="1" placeholder="পরিমাণ (পিস)" class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500" />
+                  <input id="varUnitPrice" type="number" min="1" placeholder="একক দাম (৳)" class="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500" />
+                </div>
+                <button type="button" onclick="window.addDraftVariant()" class="w-full py-2 text-xs font-bold text-brand-600 dark:text-brand-400 bg-white dark:bg-slate-900 border border-dashed border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 rounded-lg transition active:scale-[0.98]">
+                  + নতুন বই/ভ্যারিয়েন্ট যোগ করুন
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Bill Calculation -->
+            <div class="bg-brand-50/70 dark:bg-brand-500/10 p-3.5 rounded-xl border border-brand-100 dark:border-brand-500/20 space-y-2.5">
+              <h4 class="text-xs font-bold">২. হিসাব ও পেমেন্ট (নগদ ও বাকি)</h4>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600 dark:text-slate-300">সর্বমোট বিল:</span>
+                <span id="draftTotalBill" class="font-bold text-base">৳ ০</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="draftCashPaid" class="text-xs text-slate-600 dark:text-slate-300">আজ নগদ পরিশোধ (৳):</label>
+                <input id="draftCashPaid" type="number" min="0" value="0" oninput="window.updateDraftDue()" class="w-32 px-3 py-1.5 bg-white dark:bg-slate-900 border border-brand-300 dark:border-slate-600 rounded-lg text-right font-bold text-sm focus:outline-none focus:border-brand-500" />
+              </div>
+              <div class="flex items-center justify-between text-sm pt-1 border-t border-brand-200/70 dark:border-brand-500/20">
+                <span class="text-slate-600 dark:text-slate-300">বাকি / বকেয়া:</span>
+                <span id="draftDueAmount" class="font-bold text-red-600 dark:text-red-400">৳ ০</span>
+              </div>
+              <button type="button" onclick="window.saveSupplierPurchase()" class="w-full mt-1 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition active:scale-[0.98]">
+                ✓ হিসাব সেভ করুন
+              </button>
+            </div>
+
+            <!-- 3. Due Payment & History -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold text-slate-700 dark:text-slate-300">৩. বকেয়া পরিশোধ ও হিস্ট্রি</h4>
+              <div class="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-600 dark:text-slate-300">বর্তমান মোট বকেয়া:</span>
+                  <span id="supCurrentDue" class="text-sm font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/15 px-2.5 py-0.5 rounded-full border border-red-200 dark:border-red-500/30">৳ ০</span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="duePayInput" type="number" min="1" placeholder="বকেয়া পরিশোধ (৳)" class="flex-1 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:border-brand-500" />
+                  <button type="button" onclick="window.paySupplierDue()" class="bg-[#F97316] hover:bg-[#EA580C] text-white font-bold px-4 py-2 rounded-lg text-xs shrink-0 transition active:scale-95">
+                    জমা দিন
+                  </button>
+                </div>
+              </div>
+              <div id="supHistoryList" class="space-y-2 max-h-64 overflow-y-auto pr-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty Supplier State -->
+        <div id="noSupplierBox" class="hidden bg-white dark:bg-slate-900 p-6 rounded-2xl border border-dashed border-brand-300 dark:border-slate-700 text-center space-y-3">
+          <p class="text-sm font-bold">কোনো সাপ্লায়ার নেই</p>
+          <p class="text-xs text-slate-500">হিসাব শুরু করতে নতুন সাপ্লায়ার যোগ করুন।</p>
+          <button type="button" onclick="window.openSupplierModal()" class="bg-[#F97316] text-white text-xs font-bold px-4 py-2.5 rounded-xl">+ নতুন সাপ্লায়ার যোগ করুন</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: খরচ ==================== -->
+      <section id="tab-expenses" class="tab-panel space-y-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">মোট অপারেশনাল খরচ</p>
+            <p class="text-[10px] text-slate-400">যাতায়াত, কুরিয়ার, প্যাকেজিং রোল ও অন্যান্য</p>
+          </div>
+          <p id="expGrandTotal" class="text-xl font-bold text-brand-600 dark:text-brand-400">৳ ০</p>
+        </div>
+
+        <!-- Category Summary Breakdown -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-2.5">
+          <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300">খাতের সামারি</h3>
+          <div id="expCategoryBreakdown" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Add Expense Form -->
+        <form id="expenseForm" onsubmit="window.submitExpenseForm(event)" class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+            নতুন খরচ যোগ করুন
+          </h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-slate-500 block mb-1">খাতের ধরন *</label>
+              <select id="expCategory" required class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-brand-500">
+                <option value="যাতায়াত খরচ">যাতায়াত খরচ</option>
+                <option value="কুরিয়ার">কুরিয়ার</option>
+                <option value="প্যাকেজিং রোল">প্যাকেজিং রোল</option>
+                <option value="অন্যান্য">অন্যান্য</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-slate-500 block mb-1">টাকার পরিমাণ (৳) *</label>
+              <input id="expAmount" type="number" min="1" required placeholder="যেমন: 350" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-brand-500" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-500 block mb-1">বিবরণ / নোট</label>
+            <input id="expNote" type="text" placeholder="যেমন: নীলক্ষেত যাতায়াত / কুরিয়ার টেপ ও রোল" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-brand-500" />
+          </div>
+          <button type="submit" class="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition active:scale-[0.98]">
+            + খরচ সেভ করুন
+          </button>
+        </form>
+
+        <!-- Expense Filter Pills -->
+        <div id="expFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Expense List -->
+        <div id="expenseListContainer" class="space-y-2"></div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (4 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+      <div class="grid grid-cols-4 gap-1">
+        <button type="button" onclick="window.switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#F97316] transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/><path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/></svg>
+          <span class="text-[11px] font-bold mt-0.5">হোম</span>
+        </button>
+        <button type="button" onclick="window.switchTab('sales')" id="nav-sales" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+          <span class="text-[11px] font-semibold mt-0.5">বিক্রয়</span>
+        </button>
+        <button type="button" onclick="window.switchTab('purchases')" id="nav-purchases" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+          <span class="text-[11px] font-semibold mt-0.5">ক্রয়</span>
+        </button>
+        <button type="button" onclick="window.switchTab('expenses')" id="nav-expenses" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+          <span class="text-[11px] font-semibold mt-0.5">খরচ</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL 1: নতুন / এডিট কাস্টমার বিক্রয় ==================== -->
+  <div id="saleModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-[1px]">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="saleModalTitle" class="text-base font-bold">নতুন কাস্টমার / বিক্রয় যোগ করুন</h3>
+        <button type="button" onclick="window.closeSaleModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+      <form id="saleForm" onsubmit="window.submitSaleForm(event)" class="space-y-3">
+        <input id="editSaleId" type="hidden" value="" />
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">কাস্টমারের নাম *</label>
+          <input id="saleName" type="text" required placeholder="যেমন: হাসান মাহমুদ" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">ফোন নাম্বার *</label>
+            <input id="salePhone" type="tel" required placeholder="017XXXXXXXX" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">জেলা *</label>
+            <select id="saleDistrict" required class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500"></select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">অ্যাড্রেস / ঠিকানা</label>
+          <textarea id="saleAddress" rows="2" placeholder="বাড়ি, রোড, এলাকা বা থানার নাম..." class="w-full px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">বইয়ের নাম *</label>
+            <input id="saleBook" type="text" required placeholder="যেমন: রেটিনা কোশ্চেন ব্যাংক" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">টোটাল অ্যামাউন্ট (৳) *</label>
+            <input id="saleNetPrice" type="number" min="0" required placeholder="1200" class="w-full px-3 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">ডেলিভারি চার্জ (৳)</label>
+            <input id="saleDelivery" type="number" min="0" value="120" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">ডেলিভারি স্ট্যাটাস</label>
+            <select id="saleStatus" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500">
+              <option value="পেন্ডিং">পেন্ডিং</option>
+              <option value="ডেলিভারি হয়েছে">ডেলিভারি হয়েছে</option>
+              <option value="ক্যান্সেল">ক্যান্সেল</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-3 rounded-xl text-sm shadow-sm transition active:scale-[0.98]">
+          ✓ বিক্রয় সেভ করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: নতুন / এডিট সাপ্লায়ার ==================== -->
+  <div id="supplierModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-[1px]">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="supModalTitle" class="text-base font-bold">নতুন সাপ্লায়ার যোগ করুন</h3>
+        <button type="button" onclick="window.closeSupplierModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+      <form id="supplierForm" onsubmit="window.submitSupplierForm(event)" class="space-y-3">
+        <input id="editSupId" type="hidden" value="" />
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">সাপ্লায়ারের নাম *</label>
+          <input id="supNameInput" type="text" required placeholder="যেমন: শফিক বুক" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">ফোন নাম্বার *</label>
+          <input id="supPhoneInput" type="tel" required placeholder="019XXXXXXXX" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">ঠিকানা / নোট</label>
+          <input id="supAddressInput" type="text" placeholder="যেমন: নীলক্ষেত, ঢাকা" class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:border-brand-500" />
+        </div>
+        <button type="submit" class="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">
+          ✓ সাপ্লায়ার সেভ করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: সামারি ও ৬৪ জেলা রিপোর্ট ==================== -->
+  <div id="reportModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-[1px]">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-bold">সামারি ও ৬৪ জেলা রিপোর্ট</h3>
+        <button type="button" onclick="window.closeReportModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl">
+          <p class="text-[10px] text-slate-500">আসল বিক্রি</p>
+          <p id="repNetSale" class="text-xs font-bold text-brand-600 dark:text-brand-400 mt-0.5">৳ ০</p>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-800 p-2.5 rounded-xl">
+          <p class="text-[10px] text-slate-500">ক্রয় + খরচ</p>
+          <p id="repOutflow" class="text-xs font-bold mt-0.5">৳ ০</p>
+        </div>
+        <div class="bg-brand-50 dark:bg-brand-500/15 p-2.5 rounded-xl">
+          <p class="text-[10px] text-brand-700 dark:text-brand-400">নিট লাভ</p>
+          <p id="repProfit" class="text-xs font-bold text-brand-600 dark:text-brand-400 mt-0.5">৳ ০</p>
+        </div>
+      </div>
+
+      <div id="districtReportSection" class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold">জেলাভিত্তিক সেল (৬৪ জেলা)</h4>
+          <span class="text-[10px] text-slate-400">ডেলিভারি বাদে</span>
+        </div>
+        <input id="districtSearchInput" type="text" oninput="window.onDistrictSearch()" placeholder="জেলার নাম খুঁজুন..." class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-brand-500" />
+        <div id="districtListContainer" class="space-y-2"></div>
+        <div id="districtPagination" class="flex items-center justify-center gap-1 pt-1 flex-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: সেটিংস (Settings - No Reset Button) ==================== -->
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-[1px]">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-bold">অ্যাপ সেটিংস</h3>
+        <button type="button" onclick="window.closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+        <div>
+          <p class="text-sm font-bold">থিম (Light / Dark Mode)</p>
+          <p id="themeLabel" class="text-xs text-slate-500 dark:text-slate-400">লাইট মোড (সাদা-কমলা)</p>
+        </div>
+        <button type="button" onclick="window.toggleTheme()" class="w-14 h-8 rounded-full bg-slate-300 dark:bg-[#F97316] p-1 flex items-center transition">
+          <span id="themeKnob" class="w-6 h-6 rounded-full bg-white shadow transform transition-transform translate-x-0 dark:translate-x-6 flex items-center justify-center text-xs">☀️</span>
+        </button>
+      </div>
+
+      <!-- Backup Export / Import -->
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">ডেটা ব্যাকআপ ও রিস্টোর</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="window.exportBackup()" class="py-2.5 px-3 rounded-xl bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-500/30 text-xs font-bold transition hover:bg-brand-100">
+            ⬇️ ডাউনলোড ব্যাকআপ
+          </button>
+          <label class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold text-center cursor-pointer transition hover:bg-slate-200">
+            ⬆️ রিস্টোর ব্যাকআপ
+            <input type="file" accept=".json,application/json" onchange="window.importBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- API Keys -->
+      <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <p class="text-xs font-bold text-slate-600 dark:text-slate-300">ইন্টিগ্রেশন API সেটিংস</p>
+        <div>
+          <label class="text-[11px] text-slate-500 block mb-1">Steadfast Courier API Key</label>
+          <input id="apiSteadfast" type="text" placeholder="API Key বসাও" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs" />
+        </div>
+        <div>
+          <label class="text-[11px] text-slate-500 block mb-1">Bulk SMS API Key</label>
+          <input id="apiSms" type="text" placeholder="SMS API Key বসাও" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs" />
+        </div>
+        <div>
+          <label class="text-[11px] text-slate-500 block mb-1">Website Sync URL</label>
+          <input id="apiWebsite" type="url" placeholder="https://example.com/wp-json/..." class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs" />
+        </div>
+        <button type="button" onclick="window.saveApiSettings()" class="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition">
+          ✓ API সেটিংস সেভ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= 64 Districts of Bangladesh =================
+      const BD_DISTRICTS = [
+        "ঢাকা", "ফরিদপুর", "গাজীপুর", "গোপালগঞ্জ", "কিশোরগঞ্জ", "মাদারীপুর", "মানিকগঞ্জ", "মুন্সীগঞ্জ", "নারায়ণগঞ্জ", "নরসিংদী", "রাজবাড়ী", "শরীয়তপুর", "টাঙ্গাইল",
+        "চট্টগ্রাম", "বান্দরবান", "ব্রাহ্মণবাড়িয়া", "চাঁদপুর", "কুমিল্লা", "কক্সবাজার", "ফেনী", "খাগড়াছড়ি", "লক্ষ্মীপুর", "নোয়াখালী", "রাঙ্গামাটি",
+        "রাজশাহী", "বগুড়া", "চাঁপাইনবাবগঞ্জ", "জয়পুরহাট", "নওগাঁ", "নাটোর", "পাবনা", "সিরাজগঞ্জ",
+        "খুলনা", "বাগেরহাট", "চুয়াডাঙ্গা", "যশোর", "ঝিনাইদহ", "কুষ্টিয়া", "মাগুরা", "মেহেরপুর", "নড়াইল", "সাতক্ষীরা",
+        "বরিশাল", "বরগুনা", "ভোলা", "ঝালকাঠি", "পটুয়াখালী", "পিরোজপুর",
+        "সিলেট", "হবিগঞ্জ", "মৌলভীবাজার", "সুনামগঞ্জ",
+        "রংপুর", "দিনাজপুর", "গাইবান্ধা", "কুড়িগ্রাম", "লালমনিরহাট", "নীলফামারী", "পঞ্চগড়", "ঠাকুরগাঁও",
+        "ময়মনসিংহ", "জামালপুর", "নেত্রকোণা", "শেরপুর"
+      ];
+
+      const EXPENSE_CATEGORIES = ['যাতায়াত খরচ', 'কুরিয়ার', 'প্যাকেজিং রোল', 'অন্যান্য'];
+      const STATUS_CYCLE = ['পেন্ডিং', 'ডেলিভারি হয়েছে', 'ক্যান্সেল'];
+
+      // ================= Pre-loaded Bengali Demo Data =================
+      const DEFAULT_DATA = {
+        sales: [
+          {
+            id: 'S-1', customerName: 'হাসান মাহমুদ', phone: '01711-223344', district: 'ঢাকা',
+            address: 'মিরপুর-১০, ঢাকা', bookName: 'রেটিনা কোশ্চেন ব্যাংক - ২ পিস',
+            netPrice: 1200, deliveryCharge: 120, status: 'ডেলিভারি হয়েছে', date: '2026-12-27'
+          },
+          {
+            id: 'S-2', customerName: 'আরিফুল ইসলাম', phone: '01812-334455', district: 'চট্টগ্রাম',
+            address: 'জিইসি মোড়, চট্টগ্রাম', bookName: 'উদ্ভাস প্রশ্ন ব্যাংক - ১ পিস',
+            netPrice: 950, deliveryCharge: 130, status: 'পেন্ডিং', date: '2026-12-26'
+          },
+          {
+            id: 'S-3', customerName: 'তানভীর আহমেদ', phone: '01913-445566', district: 'রাজশাহী',
+            address: 'সাহেব বাজার, রাজশাহী', bookName: 'HSC Physics ২য় পত্র - ৩ পিস',
+            netPrice: 1800, deliveryCharge: 80, status: 'ডেলিভারি হয়েছে', date: '2026-12-25'
+          },
+          {
+            id: 'S-4', customerName: 'মারুফ হাসান', phone: '01614-556677', district: 'খুলনা',
+            address: 'শিববাড়ি মোড়, খুলনা', bookName: 'উন্মেষ মেডিকেল গাইড - ১ পিস',
+            netPrice: 1100, deliveryCharge: 120, status: 'ক্যান্সেল', date: '2026-12-24'
+          },
+          {
+            id: 'S-5', customerName: 'সাজ্জাদ হোসেন', phone: '01715-667788', district: 'সিলেট',
+            address: 'জিন্দাবাজার, সিলেট', bookName: 'উদ্ভাস প্যারালাল টেক্সট - ২ পিস',
+            netPrice: 1500, deliveryCharge: 130, status: 'ডেলিভারি হয়েছে', date: '2026-12-23'
+          },
+          {
+            id: 'S-6', customerName: 'নাঈম ইসলাম', phone: '01516-778899', district: 'রংপুর',
+            address: 'জাহাজ কোম্পানি মোড়, রংপুর', bookName: 'SSC ইংরেজি মডেল টেস্ট - ২ পিস',
+            netPrice: 700, deliveryCharge: 120, status: 'পেন্ডিং', date: '2026-12-22'
+          }
+        ],
+        suppliers: [
+          { id: 'SUP-1', name: 'শফিক বুক', phone: '01917-778899', address: 'নীলক্ষেত, ঢাকা' },
+          { id: 'SUP-2', name: 'মতি বইঘর', phone: '01718-889900', address: 'বাংলাবাজার, ঢাকা' },
+          { id: 'SUP-3', name: 'হাতেম বইঘর', phone: '01819-990011', address: 'রাজশাহী' }
+        ],
+        purchases: [
+          {
+            id: 'P-1', supplierId: 'SUP-1', supplierName: 'শফিক বুক', date: '2026-12-27',
+            items: [
+              { name: 'রেটিনা কোশ্চেন ব্যাংক', qty: 10, unitPrice: 520, subtotal: 5200 },
+              { name: 'উদ্ভাস প্রশ্ন ব্যাংক', qty: 2, unitPrice: 650, subtotal: 1300 }
+            ],
+            totalBill: 6500
+          },
+          {
+            id: 'P-2', supplierId: 'SUP-2', supplierName: 'মতি বইঘর', date: '2026-12-25',
+            items: [
+              { name: 'HSC Physics ২য় পত্র', qty: 5, unitPrice: 450, subtotal: 2250 }
+            ],
+            totalBill: 2250
+          }
+        ],
+        payments: [
+          { id: 'PAY-1', supplierId: 'SUP-1', supplierName: 'শফিক বুক', date: '2026-12-27', amount: 4000, note: 'ক্রয়কালীন নগদ জমা' },
+          { id: 'PAY-2', supplierId: 'SUP-2', supplierName: 'মতি বইঘর', date: '2026-12-25', amount: 2250, note: 'সম্পূর্ণ নগদ পরিশোধ' }
+        ],
+        expenses: [
+          { id: 'EXP-1', category: 'যাতায়াত খরচ', amount: 320, note: 'নীলক্ষেত থেকে বই আনা', date: '2026-12-27' },
+          { id: 'EXP-2', category: 'কুরিয়ার', amount: 540, note: 'পিকআপ ও চার্জ সমন্বয়', date: '2026-12-26' },
+          { id: 'EXP-3', category: 'প্যাকেজিং রোল', amount: 450, note: 'বাবল রোল ও স্কচটেপ', date: '2026-12-24' },
+          { id: 'EXP-4', category: 'অন্যান্য', amount: 180, note: 'প্রিন্টার কালি ও লেবেল', date: '2026-12-23' }
+        ]
+      };
+
+      const STORAGE_KEY = 'gontobbo_hisab_v4_data';
+      const SETTINGS_KEY = 'gontobbo_hisab_v4_settings';
+
+      const state = {
+        data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
+        settings: { theme: 'light', steadfastApi: '', smsApi: '', websiteUrl: '' },
+        tab: 'home',
+        salesFilter: 'all',
+        salesPage: 1,
+        expandedSaleId: null,
+        selectedSupplierId: 'SUP-1',
+        draftItems: [],
+        expenseFilter: 'all',
+        districtPage: 1
+      };
+
+      // ================= Utilities =================
+      const toBn = (n) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      const formatTk = (val) => '৳ ' + toBn((Number(val) || 0).toLocaleString('en-IN'));
+      const todayISO = () => new Date().toISOString().split('T')[0];
+      const formatBnDate = (iso) => {
+        if (!iso) return '';
+        const months = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${toBn(parseInt(parts[2], 10))} ${months[parseInt(parts[1], 10) - 1]} ${toBn(parts[0])}`;
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'pointer-events-none');
+        el.classList.add('opacity-100');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0', 'pointer-events-none');
+        }, 2200);
+      }
+
+      function saveData() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch (e) {}
+      }
+      function saveSettings() {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings)); } catch (e) {}
+      }
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.sales) && Array.isArray(parsed.suppliers)) {
+              state.data = Object.assign({ expenses: [] }, parsed);
+              if (!Array.isArray(state.data.expenses)) state.data.expenses = [];
+            }
+          }
+        } catch (e) {}
+        try {
+          const rawS = localStorage.getItem(SETTINGS_KEY);
+          if (rawS) state.settings = Object.assign(state.settings, JSON.parse(rawS));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        const label = document.getElementById('themeLabel');
+        const knob = document.getElementById('themeKnob');
+        if (state.settings.theme === 'dark') {
+          html.classList.add('dark');
+          if (label) label.textContent = 'ডার্ক মোড (কালো-কমলা)';
+          if (knob) knob.textContent = '🌙';
+        } else {
+          html.classList.remove('dark');
+          if (label) label.textContent = 'লাইট মোড (সাদা-কমলা)';
+          if (knob) knob.textContent = '☀️';
+        }
+      }
+
+      // ================= Navigation =================
+      window.switchTab = function (tab) {
+        state.tab = tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('tab-' + tab);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.remove('text-[#F97316]');
+          b.classList.add('text-slate-400');
+        });
+        const activeBtn = document.getElementById('nav-' + tab);
+        if (activeBtn) {
+          activeBtn.classList.remove('text-slate-400');
+          activeBtn.classList.add('text-[#F97316]');
+        }
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.jumpToSalesFilter = function (status) {
+        window.switchTab('sales');
+        window.setSalesFilter(status);
+      };
+
+      // ================= Home Render =================
+      function renderHome() {
+        const validSales = state.data.sales.filter(s => s.status !== 'ক্যান্সেল');
+        const netSale = validSales.reduce((s, x) => s + Number(x.netPrice || 0), 0);
+        const purch = state.data.purchases.reduce((s, x) => s + Number(x.totalBill || 0), 0);
+        const expenses = state.data.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const profit = netSale - purch - expenses;
+
+        const deliveredCount = state.data.sales.filter(s => s.status === 'ডেলিভারি হয়েছে').length;
+        const cancelledCount = state.data.sales.filter(s => s.status === 'ক্যান্সেল').length;
+
+        document.getElementById('homeDeliveredCount').textContent = `${toBn(deliveredCount)} টি`;
+        document.getElementById('homeCancelledCount').textContent = `${toBn(cancelledCount)} টি`;
+
+        document.getElementById('homeTotalNetSale').textContent = formatTk(netSale);
+        document.getElementById('homeTotalPurchase').textContent = formatTk(purch);
+        document.getElementById('homeTotalExpense').textContent = formatTk(expenses);
+        document.getElementById('homeNetProfit').textContent = formatTk(profit);
+
+        // Top 5 Districts (excluding cancelled)
+        const dMap = {};
+        validSales.forEach(s => { dMap[s.district] = (dMap[s.district] || 0) + Number(s.netPrice || 0); });
+        const top = Object.entries(dMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const topEl = document.getElementById('homeTopDistricts');
+        if (!top.length) {
+          topEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">এখনো কোনো বিক্রয় নেই</p>';
+        } else {
+          const max = top[0][1] || 1;
+          topEl.innerHTML = top.map(([dist, amt]) => `
+            <div class="flex items-center gap-3 text-xs">
+              <span class="w-16 font-medium truncate">${dist}</span>
+              <div class="flex-1 bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div class="bg-[#F97316] h-full rounded-full" style="width:${Math.max(8, Math.round(amt / max * 100))}%"></div>
+              </div>
+              <span class="w-16 text-right font-bold">${formatTk(amt)}</span>
+            </div>
+          `).join('');
+        }
+
+        // Recent Transactions
+        const recent = [
+          ...state.data.sales.map(s => ({ type: 'sale', date: s.date, title: `${s.customerName} (${s.district})`, sub: `${s.bookName} • ${s.status}`, amount: s.netPrice })),
+          ...state.data.purchases.map(p => ({ type: 'purch', date: p.date, title: `${p.supplierName} (ক্রয়)`, sub: `${toBn(p.items.length)} ধরনের বই`, amount: p.totalBill })),
+          ...state.data.expenses.map(ex => ({ type: 'exp', date: ex.date, title: `${ex.category}`, sub: ex.note || 'খরচ', amount: ex.amount }))
+        ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+
+        document.getElementById('homeRecentList').innerHTML = recent.map(r => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold truncate">${r.title}</p>
+              <p class="text-[11px] text-slate-500 truncate">${r.sub} • ${formatBnDate(r.date)}</p>
+            </div>
+            <span class="text-xs font-bold shrink-0 ${r.type === 'sale' ? 'text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-300'}">${r.type === 'sale' ? '+' : '-'}${formatTk(r.amount)}</span>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-400 text-center py-3">কোনো লেনদেন নেই</p>';
+      }
+
+      // ================= Sales Render & Actions =================
+      window.setSalesFilter = function (f) {
+        state.salesFilter = f;
+        state.salesPage = 1;
+        const map = {
+          'all': 'filter-all',
+          'পেন্ডিং': 'filter-pending',
+          'ডেলিভারি হয়েছে': 'filter-delivered',
+          'ক্যান্সেল': 'filter-cancelled'
+        };
+        Object.entries(map).forEach(([k, id]) => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.className = k === f
+            ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F97316] text-white shadow-sm transition shrink-0'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition shrink-0';
+        });
+        renderSales();
+      };
+
+      window.onSalesSearch = function () {
+        state.salesPage = 1;
+        renderSales();
+      };
+
+      window.changeSalesPage = function (p) {
+        state.salesPage = p;
+        state.expandedSaleId = null;
+        renderSales();
+      };
+
+      window.toggleSaleExpand = function (id) {
+        state.expandedSaleId = state.expandedSaleId === id ? null : id;
+        renderSales();
+      };
+
+      window.cycleSaleStatus = function (id, event) {
+        if (event) event.stopPropagation();
+        const s = state.data.sales.find(x => x.id === id);
+        if (!s) return;
+        const idx = STATUS_CYCLE.indexOf(s.status);
+        s.status = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+        saveData();
+        renderAll();
+        showToast(`স্ট্যাটাস "${s.status}" করা হয়েছে`);
+      };
+
+      window.setSaleStatusDirect = function (id, newStatus) {
+        const s = state.data.sales.find(x => x.id === id);
+        if (!s) return;
+        s.status = newStatus;
+        saveData();
+        renderAll();
+        showToast(`স্ট্যাটাস "${newStatus}" করা হয়েছে`);
+      };
+
+      window.deleteSale = function (id) {
+        state.data.sales = state.data.sales.filter(x => x.id !== id);
+        state.expandedSaleId = null;
+        saveData();
+        renderAll();
+        showToast('বিক্রয় রেকর্ডটি মুছে ফেলা হয়েছে');
+      };
+
+      window.openSaleModal = function (editId) {
+        const modal = document.getElementById('saleModal');
+        const title = document.getElementById('saleModalTitle');
+        if (editId) {
+          const s = state.data.sales.find(x => x.id === editId);
+          if (!s) return;
+          title.textContent = 'কাস্টমার / বিক্রয় এডিট করুন';
+          document.getElementById('editSaleId').value = s.id;
+          document.getElementById('saleName').value = s.customerName;
+          document.getElementById('salePhone').value = s.phone;
+          document.getElementById('saleDistrict').value = s.district;
+          document.getElementById('saleAddress').value = s.address || '';
+          document.getElementById('saleBook').value = s.bookName;
+          document.getElementById('saleNetPrice').value = s.netPrice;
+          document.getElementById('saleDelivery').value = s.deliveryCharge;
+          document.getElementById('saleStatus').value = s.status;
+        } else {
+          title.textContent = 'নতুন কাস্টমার / বিক্রয় যোগ করুন';
+          document.getElementById('saleForm').reset();
+          document.getElementById('editSaleId').value = '';
+          document.getElementById('saleDelivery').value = '120';
+          document.getElementById('saleStatus').value = 'পেন্ডিং';
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.closeSaleModal = function () {
+        document.getElementById('saleModal').classList.add('hidden');
+        document.getElementById('saleModal').classList.remove('flex');
+        document.getElementById('saleForm').reset();
+        document.getElementById('editSaleId').value = '';
+      };
+
+      window.submitSaleForm = function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('editSaleId').value;
+        const payload = {
+          customerName: document.getElementById('saleName').value.trim(),
+          phone: document.getElementById('salePhone').value.trim(),
+          district: document.getElementById('saleDistrict').value,
+          address: document.getElementById('saleAddress').value.trim(),
+          bookName: document.getElementById('saleBook').value.trim(),
+          netPrice: Number(document.getElementById('saleNetPrice').value) || 0,
+          deliveryCharge: Number(document.getElementById('saleDelivery').value) || 0,
+          status: document.getElementById('saleStatus').value
+        };
+        if (editId) {
+          const existing = state.data.sales.find(x => x.id === editId);
+          if (existing) Object.assign(existing, payload);
+          showToast('বিক্রয় রেকর্ড আপডেট হয়েছে!');
+        } else {
+          state.data.sales.unshift(Object.assign({ id: 'S-' + Date.now(), date: todayISO() }, payload));
+          state.salesPage = 1;
+          showToast('নতুন কাস্টমার / বিক্রয় যোগ হয়েছে!');
+        }
+        saveData();
+        window.closeSaleModal();
+        renderAll();
+      };
+
+      function getStatusBadgeClass(status) {
+        if (status === 'ডেলিভারি হয়েছে') return 'bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400';
+        if (status === 'ক্যান্সেল') return 'bg-red-100 text-red-700 border-red-200 dark:bg-red-500/15 dark:text-red-400';
+        return 'bg-orange-100 text-orange-700 border-orange-200 dark:bg-orange-500/15 dark:text-orange-400';
+      }
+
+      function renderSales() {
+        const validSales = state.data.sales.filter(s => s.status !== 'ক্যান্সেল');
+        const net = validSales.reduce((s, x) => s + Number(x.netPrice || 0), 0);
+        const del = validSales.reduce((s, x) => s + Number(x.deliveryCharge || 0), 0);
+        document.getElementById('salesTotalNet').textContent = formatTk(net);
+        document.getElementById('salesTotalCustomers').textContent = `${toBn(state.data.sales.length)} জন`;
+        document.getElementById('salesTotalDelivery').textContent = formatTk(del);
+
+        const q = (document.getElementById('salesSearchInput').value || '').trim().toLowerCase();
+        const filtered = state.data.sales.filter(s => {
+          if (state.salesFilter !== 'all' && s.status !== state.salesFilter) return false;
+          if (!q) return true;
+          return (s.customerName + s.phone + s.district + s.bookName + (s.address || '')).toLowerCase().includes(q);
+        });
+
+        const perPage = 5;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (state.salesPage > totalPages) state.salesPage = totalPages;
+        const start = (state.salesPage - 1) * perPage;
+        const items = filtered.slice(start, start + perPage);
+
+        const box = document.getElementById('salesListContainer');
+        if (!items.length) {
+          box.innerHTML = '<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl text-center text-xs text-slate-400">কোনো কাস্টমার পাওয়া যায়নি।</div>';
+        } else {
+          box.innerHTML = items.map((s, i) => {
+            const isExp = state.expandedSaleId === s.id;
+            const cleanTel = String(s.phone).replace(/[^\d+]/g, '');
+            const statusIcon = s.status === 'ডেলিভারি হয়েছে' ? '✓' : (s.status === 'ক্যান্সেল' ? '✖' : '⏳');
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border ${isExp ? 'border-brand-400 ring-1 ring-brand-200 dark:ring-brand-500/30' : 'border-slate-100 dark:border-slate-800'} shadow-sm overflow-hidden">
+                <div onclick="window.toggleSaleExpand('${s.id}')" class="p-3.5 cursor-pointer flex items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <p class="text-sm font-bold truncate">${toBn(start + i + 1)}. ${s.customerName} <span class="text-xs font-medium text-slate-500">(${s.district})</span></p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 truncate">${s.bookName} — <span class="font-bold text-brand-600 dark:text-brand-400">${formatTk(s.netPrice)}</span></p>
+                    <div class="flex items-center gap-2 pt-0.5">
+                      <span class="text-[11px] text-slate-500">${s.phone}</span>
+                      <a href="tel:${cleanTel}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 text-[10px] font-bold">📞 কল</a>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-end gap-1.5 shrink-0">
+                    <span class="text-[10px] text-slate-400">${formatBnDate(s.date)}</span>
+                    <button type="button" onclick="window.cycleSaleStatus('${s.id}', event)" title="স্ট্যাটাস বদলান" class="text-[10px] font-bold px-2.5 py-1 rounded-full border transition active:scale-95 ${getStatusBadgeClass(s.status)}">
+                      ${statusIcon} ${s.status}
+                    </button>
+                  </div>
+                </div>
+                ${isExp ? `
+                  <div class="bg-brand-50/70 dark:bg-slate-800/70 px-3.5 py-3 border-t border-brand-100 dark:border-slate-700 text-xs space-y-2.5">
+                    <p><span class="font-semibold text-slate-500">ঠিকানা:</span> ${s.address || 'দেওয়া হয়নি'}</p>
+                    <p><span class="font-semibold text-slate-500">বই:</span> ${s.bookName}</p>
+                    <div class="flex justify-between">
+                      <span>আসল বিক্রি: <strong>${formatTk(s.netPrice)}</strong></span>
+                      <span>ডেলিভারি চার্জ: <strong>${formatTk(s.deliveryCharge)}</strong></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 pt-1">
+                      ${STATUS_CYCLE.map(st => `
+                        <button type="button" onclick="window.setSaleStatusDirect('${s.id}', '${st}')" class="py-1.5 rounded-lg text-[10px] font-bold border ${s.status === st ? 'bg-[#F97316] text-white border-[#F97316]' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${st}</button>
+                      `).join('')}
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-brand-200/60 dark:border-slate-700">
+                      <button type="button" onclick="window.openSaleModal('${s.id}')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">✏️ এডিট</button>
+                      <button type="button" onclick="window.deleteSale('${s.id}')" class="text-xs font-bold text-red-500 hover:underline">🗑️ মুছুন</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+
+        const pag = document.getElementById('salesPagination');
+        if (totalPages <= 1) {
+          pag.innerHTML = '';
+        } else {
+          let html = `<button type="button" ${state.salesPage === 1 ? 'disabled' : ''} onclick="window.changeSalesPage(${state.salesPage - 1})" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40">← আগের</button>`;
+          for (let i = 1; i <= totalPages; i++) {
+            html += `<button type="button" onclick="window.changeSalesPage(${i})" class="w-8 h-8 text-xs font-bold rounded-lg border ${state.salesPage === i ? 'bg-[#F97316] text-white border-[#F97316]' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${toBn(i)}</button>`;
+          }
+          html += `<button type="button" ${state.salesPage === totalPages ? 'disabled' : ''} onclick="window.changeSalesPage(${state.salesPage + 1})" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-40">পরের →</button>`;
+          pag.innerHTML = html;
+        }
+      }
+
+      // ================= Purchases & Suppliers =================
+      window.selectSupplier = function (id) {
+        state.selectedSupplierId = id;
+        state.draftItems = [];
+        document.getElementById('draftCashPaid').value = '0';
+        renderPurchases();
+      };
+
+      window.openSupplierModal = function (editId) {
+        const modal = document.getElementById('supplierModal');
+        const title = document.getElementById('supModalTitle');
+        if (editId) {
+          const sup = state.data.suppliers.find(s => s.id === editId);
+          if (!sup) return;
+          document.getElementById('editSupId').value = sup.id;
+          document.getElementById('supNameInput').value = sup.name;
+          document.getElementById('supPhoneInput').value = sup.phone || '';
+          document.getElementById('supAddressInput').value = sup.address || '';
+          title.textContent = 'সাপ্লায়ার এডিট করুন';
+        } else {
+          document.getElementById('editSupId').value = '';
+          document.getElementById('supplierForm').reset();
+          title.textContent = 'নতুন সাপ্লায়ার যোগ করুন';
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.closeSupplierModal = function () {
+        document.getElementById('supplierModal').classList.add('hidden');
+        document.getElementById('supplierModal').classList.remove('flex');
+      };
+
+      window.editSelectedSupplier = function () {
+        if (state.selectedSupplierId) window.openSupplierModal(state.selectedSupplierId);
+      };
+
+      window.deleteSelectedSupplier = function () {
+        if (!state.selectedSupplierId) return;
+        state.data.suppliers = state.data.suppliers.filter(s => s.id !== state.selectedSupplierId);
+        state.selectedSupplierId = state.data.suppliers.length ? state.data.suppliers[0].id : null;
+        state.draftItems = [];
+        saveData();
+        renderPurchases();
+        showToast('সাপ্লায়ার মুছে ফেলা হয়েছে');
+      };
+
+      window.submitSupplierForm = function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('editSupId').value;
+        const name = document.getElementById('supNameInput').value.trim();
+        const phone = document.getElementById('supPhoneInput').value.trim();
+        const address = document.getElementById('supAddressInput').value.trim();
+        if (!name || !phone) return;
+        if (editId) {
+          const sup = state.data.suppliers.find(s => s.id === editId);
+          if (sup) { sup.name = name; sup.phone = phone; sup.address = address; }
+          showToast('সাপ্লায়ার আপডেট হয়েছে!');
+        } else {
+          const id = 'SUP-' + Date.now();
+          state.data.suppliers.push({ id, name, phone, address });
+          state.selectedSupplierId = id;
+          showToast('নতুন সাপ্লায়ার যোগ হয়েছে!');
+        }
+        saveData();
+        window.closeSupplierModal();
+        renderPurchases();
+      };
+
+      window.addDraftVariant = function () {
+        const name = document.getElementById('varBookName').value.trim();
+        const qty = Number(document.getElementById('varQty').value) || 0;
+        const unitPrice = Number(document.getElementById('varUnitPrice').value) || 0;
+        if (!name || qty <= 0 || unitPrice <= 0) {
+          showToast('বইয়ের নাম, পরিমাণ ও একক দাম লিখুন');
+          return;
+        }
+        state.draftItems.push({ name, qty, unitPrice, subtotal: qty * unitPrice });
+        document.getElementById('varBookName').value = '';
+        document.getElementById('varQty').value = '';
+        document.getElementById('varUnitPrice').value = '';
+        renderDraftItems();
+      };
+
+      window.removeDraftItem = function (idx) {
+        state.draftItems.splice(idx, 1);
+        renderDraftItems();
+      };
+
+      window.updateDraftDue = function () {
+        const total = state.draftItems.reduce((s, i) => s + i.subtotal, 0);
+        const paid = Number(document.getElementById('draftCashPaid').value) || 0;
+        document.getElementById('draftTotalBill').textContent = formatTk(total);
+        document.getElementById('draftDueAmount').textContent = formatTk(Math.max(0, total - paid));
+      };
+
+      function renderDraftItems() {
+        const el = document.getElementById('draftItemsList');
+        if (!state.draftItems.length) {
+          el.innerHTML = '<p class="text-xs text-slate-400 text-center py-2 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">নিচে বই/ভ্যারিয়েন্ট যোগ করুন</p>';
+        } else {
+          el.innerHTML = state.draftItems.map((it, idx) => `
+            <div class="flex items-center justify-between bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs">
+              <div>
+                <p class="font-bold">${toBn(idx + 1)}. ${it.name}</p>
+                <p class="text-[11px] text-slate-500">${toBn(it.qty)} পিস × ${formatTk(it.unitPrice)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-brand-600 dark:text-brand-400">${formatTk(it.subtotal)}</span>
+                <button type="button" onclick="window.removeDraftItem(${idx})" class="text-red-500 font-bold">✕</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        window.updateDraftDue();
+      }
+
+      window.saveSupplierPurchase = function () {
+        const sup = state.data.suppliers.find(s => s.id === state.selectedSupplierId);
+        if (!sup || !state.draftItems.length) {
+          showToast('কমপক্ষে একটি বই/ভ্যারিয়েন্ট যোগ করুন');
+          return;
+        }
+        const totalBill = state.draftItems.reduce((s, i) => s + i.subtotal, 0);
+        const cashPaid = Number(document.getElementById('draftCashPaid').value) || 0;
+        const date = todayISO();
+        state.data.purchases.unshift({ id: 'P-' + Date.now(), supplierId: sup.id, supplierName: sup.name, date, items: [...state.draftItems], totalBill });
+        if (cashPaid > 0) {
+          state.data.payments.unshift({ id: 'PAY-' + Date.now(), supplierId: sup.id, supplierName: sup.name, date, amount: cashPaid, note: 'ক্রয়কালীন নগদ জমা' });
+        }
+        state.draftItems = [];
+        document.getElementById('draftCashPaid').value = '0';
+        saveData();
+        renderAll();
+        showToast('ক্রয়ের হিসাব সেভ হয়েছে!');
+      };
+
+      window.paySupplierDue = function () {
+        const sup = state.data.suppliers.find(s => s.id === state.selectedSupplierId);
+        const amt = Number(document.getElementById('duePayInput').value) || 0;
+        if (!sup || amt <= 0) {
+          showToast('সঠিক টাকার পরিমাণ লিখুন');
+          return;
+        }
+        state.data.payments.unshift({ id: 'PAY-' + Date.now(), supplierId: sup.id, supplierName: sup.name, date: todayISO(), amount: amt, note: 'বকেয়া পরিশোধ' });
+        document.getElementById('duePayInput').value = '';
+        saveData();
+        renderAll();
+        showToast(`${formatTk(amt)} বকেয়া পরিশোধ হয়েছে!`);
+      };
+
+      function renderPurchases() {
+        const allBill = state.data.purchases.reduce((s, p) => s + Number(p.totalBill || 0), 0);
+        const allPaid = state.data.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+        document.getElementById('purchTotalBill').textContent = formatTk(allBill);
+        document.getElementById('purchTotalDue').textContent = formatTk(Math.max(0, allBill - allPaid));
+
+        const pills = document.getElementById('supplierPills');
+        const card = document.getElementById('supplierCard');
+        const empty = document.getElementById('noSupplierBox');
+
+        if (!state.data.suppliers.length) {
+          pills.innerHTML = '';
+          card.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+        card.classList.remove('hidden');
+        empty.classList.add('hidden');
+
+        if (!state.data.suppliers.some(s => s.id === state.selectedSupplierId)) {
+          state.selectedSupplierId = state.data.suppliers[0].id;
+        }
+
+        pills.innerHTML = state.data.suppliers.map(s => {
+          const active = s.id === state.selectedSupplierId;
+          return `<button type="button" onclick="window.selectSupplier('${s.id}')" class="px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border shrink-0 transition ${active ? 'bg-[#F97316] text-white border-[#F97316] shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'}">${active ? '✓ ' : ''}${s.name}</button>`;
+        }).join('');
+
+        const sup = state.data.suppliers.find(s => s.id === state.selectedSupplierId);
+        document.getElementById('selSupName').textContent = sup.name;
+        document.getElementById('selSupMeta').textContent = [sup.phone, sup.address].filter(Boolean).join(' • ');
+
+        renderDraftItems();
+
+        const sp = state.data.purchases.filter(p => p.supplierId === sup.id);
+        const spy = state.data.payments.filter(p => p.supplierId === sup.id);
+        const sDue = Math.max(0, sp.reduce((a, b) => a + b.totalBill, 0) - spy.reduce((a, b) => a + b.amount, 0));
+        document.getElementById('supCurrentDue').textContent = formatTk(sDue);
+
+        const logs = [
+          ...sp.map(p => ({ type: 'purch', date: p.date, title: p.items.map(i => `${i.name} (${toBn(i.qty)})`).join(', '), amount: p.totalBill })),
+          ...spy.map(p => ({ type: 'pay', date: p.date, title: p.note || 'জমা', amount: p.amount }))
+        ].sort((a, b) => b.date.localeCompare(a.date));
+
+        document.getElementById('supHistoryList').innerHTML = logs.length ? logs.map(l => `
+          <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <p class="font-semibold truncate">${l.type === 'purch' ? '📦 ' : '💵 '}${l.title}</p>
+              <p class="text-[10px] text-slate-400">${formatBnDate(l.date)}</p>
+            </div>
+            <span class="font-bold shrink-0 ${l.type === 'pay' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}">${l.type === 'pay' ? '-' : '+'}${formatTk(l.amount)}</span>
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400 text-center py-2">কোনো লেনদেনের ইতিহাস নেই</p>';
+      }
+
+      // ================= Expenses =================
+      window.setExpenseFilter = function (cat) {
+        state.expenseFilter = cat;
+        renderExpenses();
+      };
+
+      window.submitExpenseForm = function (e) {
+        e.preventDefault();
+        const category = document.getElementById('expCategory').value;
+        const amount = Number(document.getElementById('expAmount').value) || 0;
+        const note = document.getElementById('expNote').value.trim();
+        if (amount <= 0) {
+          showToast('সঠিক টাকার পরিমাণ লিখুন');
+          return;
+        }
+        state.data.expenses.unshift({ id: 'EXP-' + Date.now(), category, amount, note, date: todayISO() });
+        document.getElementById('expenseForm').reset();
+        saveData();
+        renderAll();
+        showToast('খরচ সেভ হয়েছে!');
+      };
+
+      window.deleteExpense = function (id) {
+        state.data.expenses = state.data.expenses.filter(ex => ex.id !== id);
+        saveData();
+        renderAll();
+        showToast('খরচটি মুছে ফেলা হয়েছে');
+      };
+
+      function renderExpenses() {
+        const total = state.data.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+        document.getElementById('expGrandTotal').textContent = formatTk(total);
+
+        const catTotals = {};
+        EXPENSE_CATEGORIES.forEach(c => { catTotals[c] = 0; });
+        state.data.expenses.forEach(ex => { catTotals[ex.category] = (catTotals[ex.category] || 0) + Number(ex.amount || 0); });
+
+        document.getElementById('expCategoryBreakdown').innerHTML = EXPENSE_CATEGORIES.map(c => `
+          <button type="button" onclick="window.setExpenseFilter('${c}')" class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-left transition active:scale-[0.98]">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${c}</p>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5">${formatTk(catTotals[c])}</p>
+          </button>
+        `).join('');
+
+        const filterCats = ['all', ...EXPENSE_CATEGORIES];
+        document.getElementById('expFilterPills').innerHTML = filterCats.map(c => {
+          const active = state.expenseFilter === c;
+          return `<button type="button" onclick="window.setExpenseFilter('${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border transition ${active ? 'bg-[#F97316] text-white border-[#F97316]' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${c === 'all' ? 'সব খরচ' : c}</button>`;
+        }).join('');
+
+        const list = state.data.expenses.filter(ex => state.expenseFilter === 'all' || ex.category === state.expenseFilter);
+        document.getElementById('expenseListContainer').innerHTML = list.length ? list.map(ex => `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <p class="font-bold truncate">${ex.category}</p>
+              <p class="text-[11px] text-slate-500 truncate">${ex.note || 'নোট নেই'} • ${formatBnDate(ex.date)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold text-brand-600 dark:text-brand-400">${formatTk(ex.amount)}</span>
+              <button type="button" onclick="window.deleteExpense('${ex.id}')" class="text-red-500 hover:underline">🗑️</button>
+            </div>
+          </div>
+        `).join('') : '<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl text-center text-xs text-slate-400">কোনো খরচ পাওয়া যায়নি।</div>';
+      }
+
+      // ================= Report Modal & 64 Districts =================
+      window.openReportModal = function (focusSection) {
+        renderReportModal();
+        const modal = document.getElementById('reportModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (focusSection === 'districts') {
+          setTimeout(() => {
+            const el = document.getElementById('districtReportSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+      };
+
+      window.closeReportModal = function () {
+        document.getElementById('reportModal').classList.add('hidden');
+        document.getElementById('reportModal').classList.remove('flex');
+      };
+
+      window.onDistrictSearch = function () {
+        state.districtPage = 1;
+        renderDistrictList();
+      };
+
+      window.changeDistrictPage = function (p) {
+        state.districtPage = p;
+        renderDistrictList();
+      };
+
+      function renderReportModal() {
+        const net = state.data.sales.filter(s => s.status !== 'ক্যান্সেল').reduce((s, x) => s + Number(x.netPrice || 0), 0);
+        const purch = state.data.purchases.reduce((s, x) => s + Number(x.totalBill || 0), 0);
+        const exp = state.data.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+        document.getElementById('repNetSale').textContent = formatTk(net);
+        document.getElementById('repOutflow').textContent = formatTk(purch + exp);
+        document.getElementById('repProfit').textContent = formatTk(net - purch - exp);
+        renderDistrictList();
+      }
+
+      function renderDistrictList() {
+        const stats = {};
+        BD_DISTRICTS.forEach(d => { stats[d] = { sales: 0, count: 0 }; });
+        state.data.sales.filter(s => s.status !== 'ক্যান্সেল').forEach(s => {
+          if (!stats[s.district]) stats[s.district] = { sales: 0, count: 0 };
+          stats[s.district].sales += Number(s.netPrice || 0);
+          stats[s.district].count += 1;
+        });
+
+        const q = (document.getElementById('districtSearchInput').value || '').trim().toLowerCase();
+        const sorted = Object.entries(stats)
+          .filter(([d]) => !q || d.toLowerCase().includes(q))
+          .sort((a, b) => b[1].sales - a[1].sales || a[0].localeCompare(b[0]));
+
+        const perPage = 8;
+        const totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
+        if (state.districtPage > totalPages) state.districtPage = totalPages;
+        const start = (state.districtPage - 1) * perPage;
+        const items = sorted.slice(start, start + perPage);
+        const max = sorted.length ? Math.max(sorted[0][1].sales, 1) : 1;
+
+        document.getElementById('districtListContainer').innerHTML = items.map(([d, st], idx) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold">${toBn(start + idx + 1)}. ${d} <span class="text-[10px] font-normal text-slate-400">(${toBn(st.count)} অর্ডার)</span></span>
+              <span class="font-bold ${st.sales > 0 ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'}">${formatTk(st.sales)}</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div class="bg-[#F97316] h-full rounded-full" style="width:${st.sales > 0 ? Math.max(6, Math.round(st.sales / max * 100)) : 0}%"></div>
+            </div>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-400 text-center py-2">কোনো জেলা পাওয়া যায়নি</p>';
+
+        const pag = document.getElementById('districtPagination');
+        let html = `<button type="button" ${state.districtPage === 1 ? 'disabled' : ''} onclick="window.changeDistrictPage(${state.districtPage - 1})" class="px-2 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40">←</button>`;
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === 1 || i === totalPages || Math.abs(i - state.districtPage) <= 1) {
+            html += `<button type="button" onclick="window.changeDistrictPage(${i})" class="w-7 h-7 text-[11px] font-bold rounded-lg border ${state.districtPage === i ? 'bg-[#F97316] text-white border-[#F97316]' : 'border-slate-200 dark:border-slate-700'}">${toBn(i)}</button>`;
+          } else if (Math.abs(i - state.districtPage) === 2) {
+            html += '<span class="text-xs text-slate-400">...</span>';
+          }
+        }
+        html += `<button type="button" ${state.districtPage === totalPages ? 'disabled' : ''} onclick="window.changeDistrictPage(${state.districtPage + 1})" class="px-2 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40">→</button>`;
+        pag.innerHTML = totalPages > 1 ? html : '';
+      }
+
+      // ================= Settings Modal =================
+      window.openSettingsModal = function () {
+        document.getElementById('apiSteadfast').value = state.settings.steadfastApi || '';
+        document.getElementById('apiSms').value = state.settings.smsApi || '';
+        document.getElementById('apiWebsite').value = state.settings.websiteUrl || '';
+        applyTheme();
+        document.getElementById('settingsModal').classList.remove('hidden');
+        document.getElementById('settingsModal').classList.add('flex');
+      };
+      window.closeSettingsModal = function () {
+        document.getElementById('settingsModal').classList.add('hidden');
+        document.getElementById('settingsModal').classList.remove('flex');
+      };
+      window.toggleTheme = function () {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveSettings();
+        applyTheme();
+        showToast(state.settings.theme === 'dark' ? 'ডার্ক মোড চালু হয়েছে' : 'লাইট মোড চালু হয়েছে');
+      };
+      window.saveApiSettings = function () {
+        state.settings.steadfastApi = document.getElementById('apiSteadfast').value.trim();
+        state.settings.smsApi = document.getElementById('apiSms').value.trim();
+        state.settings.websiteUrl = document.getElementById('apiWebsite').value.trim();
+        saveSettings();
+        showToast('API সেটিংস সেভ হয়েছে!');
+      };
+      window.exportBackup = function () {
+        try {
+          const blob = new Blob([JSON.stringify({ data: state.data, settings: state.settings }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `gontobbo-hisab-${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('ব্যাকআপ ডাউনলোড হয়েছে!');
+        } catch (e) {
+          showToast('ডাউনলোড করা যায়নি');
+        }
+      };
+      window.importBackup = function (ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (parsed.data && Array.isArray(parsed.data.sales)) {
+              state.data = Object.assign({ expenses: [] }, parsed.data);
+              if (!Array.isArray(state.data.expenses)) state.data.expenses = [];
+              if (parsed.settings) state.settings = Object.assign(state.settings, parsed.settings);
+              saveData();
+              saveSettings();
+              applyTheme();
+              renderAll();
+              showToast('ব্যাকআপ রিস্টোর সফল হয়েছে!');
+            } else {
+              showToast('সঠিক JSON ব্যাকআপ ফাইল দিন');
+            }
+          } catch (err) {
+            showToast('ফাইল পড়া যায়নি');
+          }
+          ev.target.value = '';
+        };
+        reader.readAsText(file);
+      };
+
+      // ================= Init =================
+      function renderAll() {
+        renderHome();
+        renderSales();
+        renderPurchases();
+        renderExpenses();
+      }
+
+      function init() {
+        document.getElementById('headerDateBadge').textContent = formatBnDate(todayISO());
+        document.getElementById('saleDistrict').innerHTML = BD_DISTRICTS.map(d => `<option value="${d}">${d}</option>`).join('');
+        loadStorage();
+        applyTheme();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
